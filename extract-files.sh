@@ -18,4 +18,18 @@ export DEVICE_COMMON=sm8150-common
 export VENDOR=oneplus
 export VENDOR_COMMON=${VENDOR}
 
+function blob_fixup() {
+    case "${1}" in
+        vendor/lib/hw/audio.primary.msmnile.so)
+            [ "$2" = "" ] && return 0
+            "${PATCHELF}" --replace-needed "/vendor/lib/liba2dpoffload.so" "/odm/lib/liba2dpoffload.so" "${2}"
+            ;;
+        *)
+            return 1
+            ;;
+    esac
+
+    return 0
+}
+
 "./../../${VENDOR_COMMON}/${DEVICE_COMMON}/extract-files.sh" "$@"
